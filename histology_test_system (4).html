@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тестування з гістології - Тема 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .login-form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #4facfe;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .test-interface {
+            display: none;
+        }
+
+        .timer {
+            background: #ff6b6b;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .progress {
+            background: #e9ecef;
+            height: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #4facfe;
+        }
+
+        .question-number {
+            color: #4facfe;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .options {
+            list-style: none;
+        }
+
+        .option {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e1e5e9;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            border-color: #4facfe;
+            background: #f0f8ff;
+        }
+
+        .option.selected {
+            border-color: #4facfe;
+            background: #e3f2fd;
+        }
+
+        .option input {
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn-nav {
+            padding: 12px 25px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-nav:hover {
+            background: #5a6268;
+        }
+
+        .btn-nav.primary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .results {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #4facfe;
+            margin-bottom: 20px;
+        }
+
+        .grade {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .admin-panel {
+            display: none;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .stats-table th,
+        .stats-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .stats-table th {
+            background: #4facfe;
+            color: white;
+        }
+
+        .match-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .match-column {
+            flex: 1;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e1e5e9;
+        }
+
+        .match-item {
+            padding: 10px;
+            margin: 8px 0;
+            background: #f0f8ff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .match-item:hover {
+            background: #e3f2fd;
+        }
+
+        .match-item.selected {
+            background: #4facfe;
+            color: white;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-delete:hover {
+            background: #c82333;
+        }
+
+        .btn-retake {
+            background: #ffc107;
+            color: #212529;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        .btn-retake:hover {
+            background: #e0a800;
+        }
+            .container {
+                margin: 10px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .match-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Тестування з гістології</h1>
+            <p>Тема 1: Вступ до курсу гістології, цитології та ембріології</p>
+        </div>
+
+        <div class="content">
+            <!-- Форма входу -->
+            <div id="loginForm" class="login-form">
+                <h2 style="margin-bottom: 20px; color: #333;">Вхід до системи тестування</h2>
+                <div class="warning">
+                    <strong>Увага!</strong> У вас є тільки одна спроба на проходження тесту. Час виконання: 10 хвилин. 
+                    Копіювання та скріншоти заборонені!
+                </div>
+                
+                <div class="form-group">
+                    <label for="studentName">Прізвище та ініціали:</label>
+                    <input type="text" id="studentName" placeholder="Наприклад: Іванов І.П." required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subgroup">Підгрупа:</label>
+                    <select id="subgroup" required>
+                        <option value="">Оберіть підгрупу</option>
+                        <option value="1">Підгрупа 1</option>
+                        <option value="2">Підгрупа 2</option>
+                        <option value="3">Підгрупа 3</option>
+                        <option value="4">Підгрупа 4</option>
+                        <option value="5">Підгрупа 5</option>
+                        <option value="6">Підгрупа 6</option>
+                        <option value="7">Підгрупа 7</option>
+                    </select>
+                </div>
+                
+                <button class="btn" onclick="startTest()">Розпочати тестування</button>
+                
+                <div style="margin-top: 20px; padding: 15px; background: #e9ecef; border-radius: 8px;">
+                    <small><strong>Адміністратор:</strong> для доступу до статистики введіть пароль</small>
+                    <input type="password" id="adminPassword" placeholder="Пароль адміністратора" style="margin-top: 10px;">
+                    <button class="btn" onclick="showAdmin()" style="margin-top: 10px;">Панель адміністратора</button>
+                </div>
+            </div>
+
+            <!-- Інтерфейс тестування -->
+            <div id="testInterface" class="test-interface">
+                <div id="timer" class="timer">
+                    Час: <span id="timeLeft">10:00</span>
+                </div>
+                
+                <div class="progress">
+                    <div id="progressBar" class="progress-bar" style="width: 5%"></div>
+                </div>
+                
+                <div id="questionContainer" class="question-card">
+                    <!-- Питання будуть динамічно завантажуватися -->
+                </div>
+                
+                <div class="navigation">
+                    <button id="prevBtn" class="btn-nav" onclick="previousQuestion()" disabled>Попередній</button>
+                    <span id="questionCounter">1 / 20</span>
+                    <button id="nextBtn" class="btn-nav primary" onclick="nextQuestion()">Наступний</button>
+                </div>
+            </div>
+
+            <!-- Результати -->
+            <div id="results" class="results">
+                <div class="score" id="finalScore">0</div>
+                <div class="grade" id="finalGrade"></div>
+                <p id="resultMessage"></p>
+                <button class="btn" onclick="location.reload()">Повернутися до початку</button>
+            </div>
+
+            <!-- Панель адміністратора -->
+            <div id="adminPanel" class="admin-panel">
+                <h3>Панель адміністратора</h3>
+                
+                <!-- Основні функції управління -->
+                <div style="background: #fff; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 2px solid #007bff;">
+                    <h4 style="color: #007bff; margin-bottom: 15px;">🎛️ Основні функції управління</h4>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                        <button onclick="exportResults()" style="background: #28a745; color: white; padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px;">
+                            📊 Експортувати результати
+                        </button>
+                        <button onclick="clearAllResults()" style="background: #dc3545; color: white; padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px;">
+                            🗑️ Очистити всі результати
+                        </button>
+                        <button onclick="showRetakePermissions()" style="background: #17a2b8; color: white; padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px;">
+                            👀 Переглянути дозволи
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Управління конкретним студентом -->
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid #007bff; margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 15px; color: #007bff;">👤 Управління конкретним студентом</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 150px 200px; gap: 15px; align-items: end;">
+                        <div>
+                            <label style="display: block; margin-bottom: 5px; font-weight: 600;">Прізвище та ініціали:</label>
+                            <input type="text" id="studentSearchName" placeholder="Наприклад: Іванов І.П." style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 5px; font-weight: 600;">Підгрупа:</label>
+                            <select id="studentSearchSubgroup" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px;">
+                                <option value="">Оберіть</option>
+                                <option value="1">Підгрупа 1</option>
+                                <option value="2">Підгрупа 2</option>
+                                <option value="3">Підгрупа 3</option>
+                                <option value="4">Підгрупа 4</option>
+                                <option value="5">Підгрупа 5</option>
+                                <option value="6">Підгрупа 6</option>
+                                <option value="7">Підгрупа 7</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; gap: 5px;">
+                            <button onclick="grantRetake()" style="background: #28a745; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; flex: 1;">
+                                ✅ Дозволити
+                            </button>
+                            <button onclick="deleteStudentResult()" style="background: #dc3545; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; flex: 1;">
+                                🗑️ Видалити
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Швидкі дії для всіх підгруп -->
+                <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #ffeaa7;">
+                    <h4 style="margin-bottom: 15px; color: #856404;">⚡ Швидкі дії для підгруп</h4>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button onclick="grantRetakeForSubgroup(1)" style="background: #6f42c1; color: white; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">Дозволити підгрупі 1</button>
+                        <button onclick="grantRetakeForSubgroup(2)" style="background: #6f42c1; color: white; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">Дозволити підгрупі 2</button>
+                        <button onclick="grantRetakeForSubgroup(3)" style="background: #6f42c1; color: white; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">Дозволити підгрупі 3</button>
+                        <button onclick="grantRetakeForSubgroup(4)" style="background: #6f42c1; color: white; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">Дозволити підгрупі 4</button>
+                        <button onclick="grantRetakeForSubgroup(5)" style="background: #6f42c1; color: white; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">Дозволити підгрупі 5</button>
+                        <button onclick="grantRetakeForSubgroup(6)" style="background: #6f42c1; color: white; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">Дозволити підгрупі 6</button>
+                        <button onclick="grantRetakeForSubgroup(7)" style="background: #6f42c1; color: white; padding: 8px 12px; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">Дозволити підгрупі 7</button>
+                    </div>
+                </div>
+
+                <p>Статистика проходження тестів:</p>
+                <table class="stats-table" id="statsTable">
+                    <thead>
+                        <tr>
+                            <th>Прізвище та ініціали</th>
+                            <th>Підгрупа</th>
+                            <th>Оцінка</th>
+                            <th>Час проходження</th>
+                            <th>Дата</th>
+                            <th>Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody id="statsBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Захист від копіювання та скріншотів
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && (e.key === 'c' || e.key === 'v' || e.key === 'a' || e.key === 's')) {
+                e.preventDefault();
+                alert('Копіювання заборонено!');
+            }
+            if (e.key === 'PrintScreen') {
+                e.preventDefault();
+                alert('Скріншоти заборонені!');
+            }
+            if (e.key === 'F12') {
+                e.preventDefault();
+                alert('Відкриття інструментів розробника заборонено!');
+            }
+        });
+
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            alert('Контекстне меню заборонено!');
+        });
+
+        // База тестів (60 питань різної складності)
+        const testQuestions = [
+            // Легкий рівень (20 питань)
+            {
+                type: 'single',
+                question: 'Що вивчає гістологія?',
+                options: ['Будову клітин', 'Будову тканин', 'Будову органів', 'Всі варіанти правильні'],
+                correct: 1,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Який мікроскоп використовується для вивчення внутрішньої будови клітин?',
+                options: ['Світловий', 'Електронний', 'Флуоресцентний', 'Інверсійний'],
+                correct: 1,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Яка основна функція цитології?',
+                options: ['Вивчення тканин', 'Вивчення клітин', 'Вивчення органів', 'Вивчення систем органів'],
+                correct: 1,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Який розчин найчастіше використовується для фіксації тканин?',
+                options: ['Формалін', 'Спирт', 'Ацетон', 'Ефір'],
+                correct: 0,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Основне барвлення в гістології:',
+                options: ['Гематоксилін-еозин', 'Метиленовий синій', 'Конго червоний', 'Судан III'],
+                correct: 0,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Товщина зрізів для світлової мікроскопії становить:',
+                options: ['1-2 мкм', '5-7 мкм', '10-15 мкм', '20-25 мкм'],
+                correct: 1,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Роздільна здатність світлового мікроскопа:',
+                options: ['0,1 мкм', '0,2 мкм', '0,5 мкм', '1 мкм'],
+                correct: 1,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Ембріологія вивчає:',
+                options: ['Будову клітин', 'Розвиток організму', 'Будову тканин', 'Функції органів'],
+                correct: 1,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Мета гістологічної техніки:',
+                options: ['Виготовлення препаратів', 'Вивчення функцій', 'Діагностика хвороб', 'Всі варіанти'],
+                correct: 0,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Основний метод вивчення в цитології:',
+                options: ['Мікроскопія', 'Біохімія', 'Фізіологія', 'Генетика'],
+                correct: 0,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Гематоксилін забарвлює:',
+                options: ['Цитоплазму', 'Ядра', 'Мембрани', 'Органели'],
+                correct: 1,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Еозин забарвлює:',
+                options: ['Ядра', 'Цитоплазму', 'ДНК', 'РНК'],
+                correct: 1,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Мікротом - це пристрій для:',
+                options: ['Фіксації', 'Різання зрізів', 'Барвлення', 'Мікроскопії'],
+                correct: 1,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Парафін використовується для:',
+                options: ['Фіксації', 'Заливки', 'Барвлення', 'Зневоднення'],
+                correct: 1,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Основна мета фіксації:',
+                options: ['Забарвлення', 'Збереження структури', 'Зневоднення', 'Просвітлення'],
+                correct: 1,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Іммерсійна система мікроскопа має збільшення:',
+                options: ['x40', 'x60', 'x100', 'x120'],
+                correct: 2,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Окуляр мікроскопа може мати збільшення:',
+                options: ['x5', 'x10', 'x15', 'x20'],
+                correct: 1,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Конденсор мікроскопа призначений для:',
+                options: ['Збільшення', 'Освітлення', 'Фокусування', 'Всі варіанти'],
+                correct: 1,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Предметне скло має товщину:',
+                options: ['0,5 мм', '1 мм', '1,2 мм', '2 мм'],
+                correct: 2,
+                difficulty: 'easy'
+            },
+            {
+                type: 'single',
+                question: 'Покривне скло має товщину:',
+                options: ['0,15-0,17 мм', '0,2-0,3 мм', '0,5 мм', '1 мм'],
+                correct: 0,
+                difficulty: 'easy'
+            },
+
+            // Середній рівень (25 питань)
+            {
+                type: 'multiple',
+                question: 'До методів гістологічної техніки відносяться:',
+                options: ['Фіксація', 'Заливка в парафін', 'Барвлення', 'Мікроскопія'],
+                correct: [0, 1, 2, 3],
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Який фіксатор найкраще зберігає нуклеїнові кислоти?',
+                options: ['10% формалін', 'Спирт Карнуа', 'Сулема', 'Рідина Буена'],
+                correct: 1,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Трихромне забарвлення за Масоном виявляє:',
+                options: ['Ядра', 'М\'язи', 'Сполучну тканину', 'Всі варіанти'],
+                correct: 3,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'ШИК-реакція специфічна для:',
+                options: ['Білків', 'Ліпідів', 'Вуглеводів', 'Нуклеїнових кислот'],
+                correct: 2,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Судан III забарвлює:',
+                options: ['Білки', 'Ліпіди', 'Вуглеводи', 'ДНК'],
+                correct: 1,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Роздільна здатність електронного мікроскопа:',
+                options: ['0,2 нм', '1 нм', '5 нм', '10 нм'],
+                correct: 0,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Метод замороження використовується для:',
+                options: ['Довготривалого зберігання', 'Швидкого дослідження', 'Виявлення ферментів', 'Всі варіанти'],
+                correct: 3,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Товщина зрізів для електронної мікроскопії:',
+                options: ['50-100 нм', '1-5 мкм', '5-7 мкм', '10 мкм'],
+                correct: 0,
+                difficulty: 'medium'
+            },
+            {
+                type: 'multiple',
+                question: 'Етапи гістологічної техніки включають:',
+                options: ['Фіксацію', 'Зневоднення', 'Просвітлення', 'Заливку'],
+                correct: [0, 1, 2, 3],
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Нітрат срібла використовується для виявлення:',
+                options: ['Ретикулярних волокон', 'Колагенових волокон', 'Еластичних волокон', 'Всіх типів волокон'],
+                correct: 0,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Орсеїн специфічно забарвлює:',
+                options: ['Колаген', 'Еластин', 'Ретикулін', 'М\'язи'],
+                correct: 1,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Конго червоний використовується для виявлення:',
+                options: ['Амілоїду', 'Колагену', 'Еластину', 'Кератину'],
+                correct: 0,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Фазово-контrastна мікроскопія дозволяє вивчати:',
+                options: ['Зафіксовані препарати', 'Живі клітини', 'Забарвлені зрізи', 'Електронні препарати'],
+                correct: 1,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Флуоресцентна мікроскопія базується на:',
+                options: ['Поглинанні світла', 'Випромінюванні світла', 'Заломленні світла', 'Розсіюванні світла'],
+                correct: 1,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Кріостат - це пристрій для:',
+                options: ['Заморожування', 'Різання заморожених зрізів', 'Фіксації', 'Барвлення'],
+                correct: 1,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Ультрамікротом використовується для:',
+                options: ['Світлової мікроскопії', 'Електронної мікроскопії', 'Фазової мікроскопії', 'Флуоресцентної мікроскопії'],
+                correct: 1,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Товщина напівтонких зрізів становить:',
+                options: ['0,5-1 мкм', '2-3 мкм', '5-7 мкм', '10 мкм'],
+                correct: 0,
+                difficulty: 'medium'
+            },
+            {
+                type: 'multiple',
+                question: 'Спеціальні методи забарвлення включають:',
+                options: ['ШИК-реакцію', 'Забарвлення за ван Гізоном', 'Забарвлення за Масоном', 'Забарвлення срібла'],
+                correct: [0, 1, 2, 3],
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Метиленовий синій - це:',
+                options: ['Кислий барвник', 'Основний барвник', 'Нейтральний барвник', 'Природний барвник'],
+                correct: 1,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Ксилол використовується для:',
+                options: ['Фіксації', 'Зневоднення', 'Просвітлення', 'Барвлення'],
+                correct: 2,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Канада-бальзам - це:',
+                options: ['Фіксатор', 'Барвник', 'Заключне середовище', 'Зневоднювач'],
+                correct: 2,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Артефакти в гістологічних препаратах можуть виникати через:',
+                options: ['Неправильну фіксацію', 'Пересушування', 'Неякісне барвлення', 'Всі варіанти'],
+                correct: 3,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Температура парафінової ванни становить:',
+                options: ['50-55°C', '56-58°C', '60-65°C', '70-75°C'],
+                correct: 1,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Час фіксації в формаліні становить:',
+                options: ['1-2 години', '6-12 годин', '24-48 годин', '72-96 годин'],
+                correct: 1,
+                difficulty: 'medium'
+            },
+            {
+                type: 'single',
+                question: 'Гістохімія - це розділ гістології, що вивчає:',
+                options: ['Морфологію клітин', 'Хімічний склад тканин', 'Функції тканин', 'Розвиток тканин'],
+                correct: 1,
+                difficulty: 'medium'
+            },
+
+            // Складний рівень (15 питань)
+            {
+                type: 'match',
+                question: 'Встановіть відповідність між барвниками та структурами, які вони забарвлюють:',
+                leftOptions: ['Гематоксилін', 'Еозин', 'Судан III', 'ШИК-реакція'],
+                rightOptions: ['Ліпіди', 'Ядра', 'Цитоплазма', 'Вуглеводи'],
+                correct: [[0,1], [1,2], [2,0], [3,3]],
+                difficulty: 'hard'
+            },
+            {
+                type: 'single',
+                question: 'Який з перелічених методів НЕ належить до імуногістохімічних?',
+                options: ['Пероксидазно-антипероксидазний', 'Авідин-біотиновий', 'Забарвлення гематоксиліном', 'Флуоресцентний'],
+                correct: 2,
+                difficulty: 'hard'
+            },
+            {
+                type: 'single',
+                question: 'Конфокальна мікроскопія дозволяє отримати:',
+                options: ['Плоскі зображення', 'Тривимірні зображення', 'Чорно-білі зображення', 'Збільшені зображення'],
+                correct: 1,
+                difficulty: 'hard'
+            },
+            {
+                type: 'multiple',
+                question: 'До артефактів гістологічних препаратів належать:',
+                options: ['Складки зрізів', 'Преципітати барвника', 'Кристали фіксатора', 'Бульбашки повітря'],
+                correct: [0, 1, 2, 3],
+                difficulty: 'hard'
+            },
+            {
+                type: 'single',
+                question: 'Метод гібридизації in situ використовується для виявлення:',
+                options: ['Білків', 'Нуклеїнових кислот', 'Ліпідів', 'Вуглеводів'],
+                correct: 1,
+                difficulty: 'hard'
+            },
+            {
+                type: 'single',
+                question: 'Скануюча електронна мікроскопія дає зображення:',
+                options: ['Внутрішньої структури', 'Поверхні об\'єкта', 'Хімічного складу', 'Функціональної активності'],
+                correct: 1,
+                difficulty: 'hard'
+            },
+            {
+                type: 'match',
+                question: 'Встановіть відповідність між типами мікроскопії та їх застосуванням:',
+                leftOptions: ['Світлова', 'Електронна', 'Флуоресцентна', 'Конфокальна'],
+                rightOptions: ['Ультраструктура', 'Живі клітини', 'Рутинна діагностика', 'Мічені молекули'],
+                correct: [[0,2], [1,0], [2,3], [3,1]],
+                difficulty: 'hard'
+            },
+            {
+                type: 'single',
+                question: 'Цитофотометрія дозволяє визначити:',
+                options: ['Розміри клітин', 'Кількість ДНК', 'Форму клітин', 'Рухливість клітин'],
+                correct: 1,
+                difficulty: 'hard'
+            },
+            {
+                type: 'single',
+                question: 'Метод замороження-сколювання використовується в:',
+                options: ['Світловій мікроскопії', 'Скануючій електронній мікроскопії', 'Трансмісійній електронній мікроскопії', 'Флуоресцентній мікроскопії'],
+                correct: 2,
+                difficulty: 'hard'
+            },
+            {
+                type: 'single',
+                question: 'Негативне контрастування в електронній мікроскопії використовує:',
+                options: ['Уранілацетат', 'Осмієвий тетроксид', 'Фосфовольфрамову кислоту', 'Цитрат свинцю'],
+                correct: 2,
+                difficulty: 'hard'
+            },
+            {
+                type: 'multiple',
+                question: 'Критерії оцінки якості гістологічного препарату:',
+                options: ['Товщина зрізу', 'Інтенсивність забарвлення', 'Відсутність артефактів', 'Збереженість структур'],
+                correct: [0, 1, 2, 3],
+                difficulty: 'hard'
+            },
+            {
+                type: 'single',
+                question: 'Лазерна мікродисекція дозволяє:',
+                options: ['Забарвлювати клітини', 'Виділяти окремі клітини', 'Вимірювати клітини', 'Фотографувати клітини'],
+                correct: 1,
+                difficulty: 'hard'
+            },
+            {
+                type: 'single',
+                question: 'Морфометрія - це метод:',
+                options: ['Якісного аналізу', 'Кількісного аналізу', 'Функціонального аналізу', 'Біохімічного аналізу'],
+                correct: 1,
+                difficulty: 'hard'
+            },
+            {
+                type: 'single',
+                question: 'Атомно-силова мікроскопія дозволяє досліджувати:',
+                options: ['Живі клітини в рідині', 'Тільки фіксовані зразки', 'Тільки метали', 'Тільки полімери'],
+                correct: 0,
+                difficulty: 'hard'
+            },
+            {
+                type: 'match',
+                question: 'Встановіть відповідність між фіксаторами та їх призначенням:',
+                leftOptions: ['Формалін', 'Осмієвий тетроксид', 'Спирт Карнуа', 'Рідина Буена'],
+                rightOptions: ['Електронна мікроскопія', 'Термінові дослідження', 'Рутинна гістологія', 'Виявлення глікогену'],
+                correct: [[0,2], [1,0], [2,1], [3,3]],
+                difficulty: 'hard'
+            },
+            {
+                type: 'single',
+                question: 'Принцип двопроменевої інтерференційної мікроскопії базується на:',
+                options: ['Поглинанні світла', 'Розсіюванні світла', 'Різниці показників заломлення', 'Флуоресценції'],
+                correct: 2,
+                difficulty: 'hard'
+            }
+        ];
+
+        // Глобальні змінні
+        let currentStudent = {};
+        let testResults = JSON.parse(localStorage.getItem('testResults') || '[]');
+        let retakePermissions = JSON.parse(localStorage.getItem('retakePermissions') || '[]');
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let studentAnswers = [];
+        let timeLeft = 600; // 10 хвилин
+        let timerInterval;
+        let testStarted = false;
+
+        // Функція початку тесту
+        function startTest() {
+            const name = document.getElementById('studentName').value.trim();
+            const subgroup = document.getElementById('subgroup').value;
+
+            if (!name || !subgroup) {
+                alert('Будь ласка, заповніть всі поля!');
+                return;
+            }
+
+            // Перевірка на повторне проходження
+            const existingResult = testResults.find(r => r.name === name && r.subgroup === subgroup);
+            const hasRetakePermission = retakePermissions.find(p => p.name === name && p.subgroup === subgroup);
+            
+            if (existingResult && !hasRetakePermission) {
+                alert('Ви вже проходили цей тест! Повторне проходження заборонено.\n\nЯкщо вам необхідна повторна спроба, зверніться до викладача.');
+                return;
+            }
+
+            currentStudent = { name, subgroup, startTime: new Date() };
+            
+            // Вибираємо 20 випадкових питань
+            selectRandomQuestions();
+            
+            // Показуємо інтерфейс тесту
+            document.getElementById('loginForm').style.display = 'none';
+            document.getElementById('testInterface').style.display = 'block';
+            
+            // Запускаємо таймер
+            startTimer();
+            
+            // Показуємо перше питання
+            showQuestion(0);
+            testStarted = true;
+        }
+
+        // Вибір випадкових питань
+        function selectRandomQuestions() {
+            const shuffled = [...testQuestions].sort(() => 0.5 - Math.random());
+            currentQuestions = shuffled.slice(0, 20);
+            studentAnswers = new Array(20).fill(null);
+        }
+
+        // Таймер
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    finishTest();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timeLeft').textContent = 
+                `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Червоний колір при останніх 2 хвилинах
+            if (timeLeft <= 120) {
+                document.getElementById('timer').style.background = '#dc3545';
+            }
+        }
+
+        // Показ питання
+        function showQuestion(index) {
+            const question = currentQuestions[index];
+            const container = document.getElementById('questionContainer');
+            
+            // Оновлення прогрес-бару та лічильника
+            const progress = ((index + 1) / 20) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('questionCounter').textContent = `${index + 1} / 20`;
+            
+            let html = `
+                <div class="question-number">Питання ${index + 1}</div>
+                <div class="question-text">${question.question}</div>
+            `;
+
+            if (question.type === 'single') {
+                html += '<ul class="options">';
+                question.options.forEach((option, i) => {
+                    const checked = studentAnswers[index] === i ? 'checked' : '';
+                    html += `
+                        <li class="option ${checked ? 'selected' : ''}" onclick="selectOption(${i})">
+                            <input type="radio" name="q${index}" value="${i}" ${checked}>
+                            ${option}
+                        </li>
+                    `;
+                });
+                html += '</ul>';
+            } else if (question.type === 'multiple') {
+                html += '<ul class="options">';
+                question.options.forEach((option, i) => {
+                    const checked = studentAnswers[index] && studentAnswers[index].includes(i) ? 'checked' : '';
+                    html += `
+                        <li class="option ${checked ? 'selected' : ''}" onclick="selectMultipleOption(${i})">
+                            <input type="checkbox" name="q${index}" value="${i}" ${checked}>
+                            ${option}
+                        </li>
+                    `;
+                });
+                html += '</ul>';
+            } else if (question.type === 'match') {
+                html += `
+                    <div class="match-container">
+                        <div class="match-column">
+                            <h4>Встановіть відповідність:</h4>
+                `;
+                question.leftOptions.forEach((option, i) => {
+                    html += `<div class="match-item" data-left="${i}" onclick="selectMatchItem('left', ${i})">${option}</div>`;
+                });
+                html += `
+                        </div>
+                        <div class="match-column">
+                            <h4>Варіанти відповідей:</h4>
+                `;
+                question.rightOptions.forEach((option, i) => {
+                    html += `<div class="match-item" data-right="${i}" onclick="selectMatchItem('right', ${i})">${option}</div>`;
+                });
+                html += '</div></div>';
+                
+                // Показуємо вибрані пари
+                if (studentAnswers[index]) {
+                    html += '<div style="margin-top: 20px;"><strong>Вибрані пари:</strong><ul>';
+                    studentAnswers[index].forEach(pair => {
+                        html += `<li>${question.leftOptions[pair[0]]} → ${question.rightOptions[pair[1]]}</li>`;
+                    });
+                    html += '</ul></div>';
+                }
+            }
+
+            container.innerHTML = html;
+            
+            // Оновлення кнопок навігації
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').textContent = index === 19 ? 'Завершити тест' : 'Наступний';
+        }
+
+        // Вибір одиночної відповіді
+        function selectOption(optionIndex) {
+            studentAnswers[currentQuestionIndex] = optionIndex;
+            showQuestion(currentQuestionIndex); // Перерисовуємо для показу вибору
+        }
+
+        // Вибір множинної відповіді
+        function selectMultipleOption(optionIndex) {
+            if (!studentAnswers[currentQuestionIndex]) {
+                studentAnswers[currentQuestionIndex] = [];
+            }
+            
+            const answers = studentAnswers[currentQuestionIndex];
+            const index = answers.indexOf(optionIndex);
+            
+            if (index > -1) {
+                answers.splice(index, 1);
+            } else {
+                answers.push(optionIndex);
+            }
+            
+            showQuestion(currentQuestionIndex);
+        }
+
+        // Вибір для встановлення відповідності
+        let selectedMatchItems = { left: null, right: null };
+
+        function selectMatchItem(side, index) {
+            selectedMatchItems[side] = index;
+            
+            // Оновлюємо візуальний вибір
+            document.querySelectorAll(`[data-${side}]`).forEach(item => {
+                item.classList.remove('selected');
+            });
+            document.querySelector(`[data-${side}="${index}"]`).classList.add('selected');
+            
+            // Якщо обидва елементи вибрані, створюємо пару
+            if (selectedMatchItems.left !== null && selectedMatchItems.right !== null) {
+                if (!studentAnswers[currentQuestionIndex]) {
+                    studentAnswers[currentQuestionIndex] = [];
+                }
+                
+                const pair = [selectedMatchItems.left, selectedMatchItems.right];
+                studentAnswers[currentQuestionIndex].push(pair);
+                
+                // Скидаємо вибір
+                selectedMatchItems = { left: null, right: null };
+                showQuestion(currentQuestionIndex);
+            }
+        }
+
+        // Навігація
+        function nextQuestion() {
+            if (currentQuestionIndex < 19) {
+                currentQuestionIndex++;
+                showQuestion(currentQuestionIndex);
+            } else {
+                finishTest();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion(currentQuestionIndex);
+            }
+        }
+
+        // Завершення тесту
+        function finishTest() {
+            clearInterval(timerInterval);
+            
+            const score = calculateScore();
+            const grade = getGrade(score);
+            const endTime = new Date();
+            const duration = Math.round((endTime - currentStudent.startTime) / 1000);
+            
+            // Видаляємо дозвіл на повторну спробу після успішного проходження
+            const permissionIndex = retakePermissions.findIndex(p => 
+                p.name === currentStudent.name && p.subgroup === currentStudent.subgroup
+            );
+            if (permissionIndex > -1) {
+                retakePermissions.splice(permissionIndex, 1);
+                localStorage.setItem('retakePermissions', JSON.stringify(retakePermissions));
+            }
+            
+            // Зберігаємо результат
+            const result = {
+                name: currentStudent.name,
+                subgroup: currentStudent.subgroup,
+                score: score,
+                grade: grade,
+                duration: duration,
+                date: endTime.toLocaleDateString('uk-UA'),
+                time: endTime.toLocaleTimeString('uk-UA'),
+                answers: studentAnswers,
+                questions: currentQuestions
+            };
+            
+            testResults.push(result);
+            localStorage.setItem('testResults', JSON.stringify(testResults));
+            
+            // Показуємо результати
+            showResults(score, grade);
+        }
+
+        // Розрахунок балів
+        function calculateScore() {
+            let correctAnswers = 0;
+            
+            currentQuestions.forEach((question, index) => {
+                const studentAnswer = studentAnswers[index];
+                
+                if (!studentAnswer) return;
+                
+                if (question.type === 'single') {
+                    if (studentAnswer === question.correct) {
+                        correctAnswers++;
+                    }
+                } else if (question.type === 'multiple') {
+                    const correct = question.correct.sort();
+                    const student = studentAnswer.sort();
+                    if (JSON.stringify(correct) === JSON.stringify(student)) {
+                        correctAnswers++;
+                    }
+                } else if (question.type === 'match') {
+                    const correctPairs = question.correct;
+                    let pairMatches = 0;
+                    
+                    studentAnswer.forEach(pair => {
+                        if (correctPairs.some(cp => cp[0] === pair[0] && cp[1] === pair[1])) {
+                            pairMatches++;
+                        }
+                    });
+                    
+                    if (pairMatches === correctPairs.length && studentAnswer.length === correctPairs.length) {
+                        correctAnswers++;
+                    }
+                }
+            });
+            
+            return Math.round((correctAnswers / 20) * 100);
+        }
+
+        // Визначення оцінки
+        function getGrade(score) {
+            if (score >= 90) return 'Відмінно';
+            if (score >= 82) return 'Дуже добре';
+            if (score >= 74) return 'Добре';
+            if (score >= 60) return 'Задовільно';
+            return 'Незадовільно';
+        }
+
+        // Показ результатів
+        function showResults(score, grade) {
+            document.getElementById('testInterface').style.display = 'none';
+            document.getElementById('results').style.display = 'block';
+            
+            document.getElementById('finalScore').textContent = `${score} балів`;
+            document.getElementById('finalGrade').textContent = grade;
+            
+            let message = '';
+            if (score >= 90) {
+                message = 'Вітаємо! Ви показали відмінні знання з гістології!';
+            } else if (score >= 82) {
+                message = 'Дуже добрий результат! Ваші знання на високому рівні.';
+            } else if (score >= 74) {
+                message = 'Добрий результат! Продовжуйте навчання.';
+            } else if (score >= 60) {
+                message = 'Задовільний результат. Рекомендуємо повторити матеріал.';
+            } else {
+                message = 'Незадовільний результат. Необхідно краще вивчити тему.';
+            }
+            
+            document.getElementById('resultMessage').textContent = message;
+        }
+
+        // Панель адміністратора
+        function showAdmin() {
+            const password = document.getElementById('adminPassword').value;
+            if (password !== 'admin2024') {
+                alert('Невірний пароль!');
+                return;
+            }
+            
+            document.getElementById('adminPanel').style.display = 'block';
+            updateStatsTable();
+        }
+
+        function updateStatsTable() {
+            const tbody = document.getElementById('statsBody');
+            tbody.innerHTML = '';
+            
+            testResults.forEach((result, index) => {
+                const row = tbody.insertRow();
+                row.insertCell(0).textContent = result.name;
+                row.insertCell(1).textContent = `Підгрупа ${result.subgroup}`;
+                row.insertCell(2).textContent = `${result.score} (${result.grade})`;
+                row.insertCell(3).textContent = `${Math.floor(result.duration / 60)}:${(result.duration % 60).toString().padStart(2, '0')}`;
+                row.insertCell(4).textContent = `${result.date} ${result.time}`;
+                
+                const actionsCell = row.insertCell(5);
+                actionsCell.innerHTML = `
+                    <button onclick="deleteResult(${index})" style="background: #dc3545; color: white; padding: 5px 8px; border: none; border-radius: 3px; cursor: pointer; font-size: 12px; margin-right: 5px;">
+                        Видалити
+                    </button>
+                    <button onclick="grantRetakeForStudent('${result.name}', '${result.subgroup}')" style="background: #ffc107; color: #212529; padding: 5px 8px; border: none; border-radius: 3px; cursor: pointer; font-size: 12px;">
+                        Повтор
+                    </button>
+                `;
+            });
+        }
+
+        function deleteResult(index) {
+            const result = testResults[index];
+            const confirmMessage = `Ви впевнені, що хочете видалити результат студента "${result.name}" з підгрупи ${result.subgroup}?`;
+            
+            if (confirm(confirmMessage)) {
+                testResults.splice(index, 1);
+                localStorage.setItem('testResults', JSON.stringify(testResults));
+                updateStatsTable();
+                alert(`Результат студента "${result.name}" видалено з бази даних.`);
+            }
+        }
+
+        function grantRetakeForStudent(name, subgroup) {
+            const confirmMessage = `Дозволити студенту "${name}" з підгрупи ${subgroup} пройти тест повторно?\n\nПопередній результат залишиться в базі, але студент зможе пройти тест ще раз.`;
+            
+            if (confirm(confirmMessage)) {
+                // Додаємо дозвіл на повторну спробу
+                const permission = { name, subgroup, grantedAt: new Date().toISOString() };
+                const existingPermission = retakePermissions.find(p => p.name === name && p.subgroup === subgroup);
+                
+                if (!existingPermission) {
+                    retakePermissions.push(permission);
+                    localStorage.setItem('retakePermissions', JSON.stringify(retakePermissions));
+                }
+                
+                alert(`Студенту "${name}" надано дозвіл на повторне проходження тесту.`);
+            }
+        }
+
+        function grantRetake() {
+            const name = document.getElementById('studentSearchName').value.trim();
+            const subgroup = document.getElementById('studentSearchSubgroup').value;
+            
+            if (!name) {
+                alert('Будь ласка, введіть прізвище та ініціали студента!');
+                return;
+            }
+            
+            if (!subgroup) {
+                alert('Будь ласка, оберіть підгрупу!');
+                return;
+            }
+            
+            // Перевіряємо чи є результат у студента
+            const existingResult = testResults.find(r => r.name === name && r.subgroup === subgroup);
+            
+            if (existingResult) {
+                const confirmMessage = `Студент "${name}" з підгрупи ${subgroup} вже проходив тест (результат: ${existingResult.score} балів).\n\nДозволити повторне проходження?`;
+                
+                if (confirm(confirmMessage)) {
+                    grantRetakePermission(name, subgroup);
+                }
+            } else {
+                const confirmMessage = `Студент "${name}" з підгрупи ${subgroup} ще не проходив тест.\n\nНадати дозвіл на проходження?`;
+                
+                if (confirm(confirmMessage)) {
+                    grantRetakePermission(name, subgroup);
+                }
+            }
+        }
+
+        function grantRetakePermission(name, subgroup) {
+            const permission = { name, subgroup, grantedAt: new Date().toISOString() };
+            const existingPermission = retakePermissions.find(p => p.name === name && p.subgroup === subgroup);
+            
+            if (!existingPermission) {
+                retakePermissions.push(permission);
+                localStorage.setItem('retakePermissions', JSON.stringify(retakePermissions));
+            }
+            
+            alert(`Студенту "${name}" з підгрупи ${subgroup} надано дозвіл на проходження тесту.`);
+            
+            // Очищаємо поля форми
+            document.getElementById('studentSearchName').value = '';
+            document.getElementById('studentSearchSubgroup').value = '';
+        }
+
+        // Додаткові функції управління
+        function deleteStudentResult() {
+            const name = document.getElementById('studentSearchName').value.trim();
+            const subgroup = document.getElementById('studentSearchSubgroup').value;
+            
+            if (!name || !subgroup) {
+                alert('Будь ласка, введіть прізвище та оберіть підгрупу!');
+                return;
+            }
+            
+            const resultIndex = testResults.findIndex(r => r.name === name && r.subgroup === subgroup);
+            
+            if (resultIndex === -1) {
+                alert(`Результат для студента "${name}" з підгрупи ${subgroup} не знайдено.`);
+                return;
+            }
+            
+            const confirmMessage = `Видалити результат студента "${name}" з підгрупи ${subgroup}?\n\nЦя дія незворотна!`;
+            
+            if (confirm(confirmMessage)) {
+                testResults.splice(resultIndex, 1);
+                localStorage.setItem('testResults', JSON.stringify(testResults));
+                updateStatsTable();
+                alert(`Результат студента "${name}" видалено з бази даних.`);
+                
+                // Очищаємо поля
+                document.getElementById('studentSearchName').value = '';
+                document.getElementById('studentSearchSubgroup').value = '';
+            }
+        }
+
+        function clearAllResults() {
+            if (testResults.length === 0) {
+                alert('База результатів вже порожня.');
+                return;
+            }
+            
+            const confirmMessage = `Ви впевнені, що хочете видалити ВСІ результати тестування?\n\nЦя дія незворотна!\nВсього результатів: ${testResults.length}`;
+            
+            if (confirm(confirmMessage)) {
+                const secondConfirm = confirm('Остаточне підтвердження!\n\nВидалити всі результати назавжди?');
+                if (secondConfirm) {
+                    testResults = [];
+                    localStorage.setItem('testResults', JSON.stringify(testResults));
+                    updateStatsTable();
+                    alert('Всі результати видалено з бази даних.');
+                }
+            }
+        }
+
+        function grantRetakeForSubgroup(subgroupNumber) {
+            const confirmMessage = `Дозволити повторне проходження тесту всім студентам підгрупи ${subgroupNumber}?`;
+            
+            if (confirm(confirmMessage)) {
+                // Знаходимо всіх студентів цієї підгрупи
+                const subgroupStudents = testResults.filter(r => r.subgroup == subgroupNumber);
+                
+                if (subgroupStudents.length === 0) {
+                    alert(`У підгрупі ${subgroupNumber} немає результатів тестування.`);
+                    return;
+                }
+                
+                // Додаємо дозволи для всіх студентів підгрупи
+                subgroupStudents.forEach(student => {
+                    const permission = { 
+                        name: student.name, 
+                        subgroup: student.subgroup, 
+                        grantedAt: new Date().toISOString() 
+                    };
+                    
+                    const existingPermission = retakePermissions.find(p => 
+                        p.name === student.name && p.subgroup === student.subgroup
+                    );
+                    
+                    if (!existingPermission) {
+                        retakePermissions.push(permission);
+                    }
+                });
+                
+                localStorage.setItem('retakePermissions', JSON.stringify(retakePermissions));
+                alert(`Всім студентам підгрупи ${subgroupNumber} (${subgroupStudents.length} осіб) надано дозвіл на повторне проходження.`);
+            }
+        }
+
+        function showRetakePermissions() {
+            if (retakePermissions.length === 0) {
+                alert('Немає активних дозволів на повторне проходження.');
+                return;
+            }
+            
+            let message = 'Активні дозволи на повторне проходження:\n\n';
+            retakePermissions.forEach((permission, index) => {
+                const grantedDate = new Date(permission.grantedAt).toLocaleDateString('uk-UA');
+                message += `${index + 1}. ${permission.name} (Підгрупа ${permission.subgroup}) - ${grantedDate}\n`;
+            });
+            
+            alert(message);
+        }
+
+        function exportResults() {
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + "Прізвище та ініціали,Підгрупа,Оцінка,Бали,Час проходження,Дата,Час\n"
+                + testResults.map(r => 
+                    `"${r.name}",${r.subgroup},"${r.grade}",${r.score},"${Math.floor(r.duration / 60)}:${(r.duration % 60).toString().padStart(2, '0')}","${r.date}","${r.time}"`
+                ).join("\n");
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `histology_test_results_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Запобігання закриття сторінки під час тесту
+        window.addEventListener('beforeunload', function(e) {
+            if (testStarted && timeLeft > 0) {
+                e.preventDefault();
+                e.returnValue = 'Ви впевнені, що хочете покинути тест? Ваш прогрес буде втрачено!';
+            }
+        });
+
+        // Блокування інструментів розробника
+        setInterval(() => {
+            if (window.devtools && window.devtools.open) {
+                alert('Закрийте інструменти розробника!');
+                window.location.reload();
+            }
+        }, 500);
+
+        // Блокування drag and drop
+        document.addEventListener('dragstart', e => e.preventDefault());
+        document.addEventListener('drop', e => e.preventDefault());
+        
+        // Виявлення відкриття інструментів розробника
+        let devtools = {open: false};
+        const threshold = 160;
+        setInterval(() => {
+            if (window.outerHeight - window.innerHeight > threshold || 
+                window.outerWidth - window.innerWidth > threshold) {
+                if (!devtools.open) {
+                    devtools.open = true;
+                    alert('Інструменти розробника заборонені під час тестування!');
+                    window.location.reload();
+                }
+            } else {
+                devtools.open = false;
+            }
+        }, 500);
+    </script>
+</body>
+</html>
